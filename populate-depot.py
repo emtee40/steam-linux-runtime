@@ -96,6 +96,16 @@ class Runtime:
             self.architecture,
             self.suite,
         )
+        self.debug_tarball = '{}-{}-{}-debug.tar.gz'.format(
+            self.sdk,
+            self.architecture,
+            self.suite,
+        )
+        self.runtime_sdk_tarball = '{}-{}-{}-runtime.tar.gz'.format(
+            self.sdk,
+            self.architecture,
+            self.suite,
+        )
         self.build_id_file = '{}-{}-{}-buildid.txt'.format(
             self.platform,
             self.architecture,
@@ -112,6 +122,8 @@ class Runtime:
         if self.include_sdk:
             self.runtime_files.append(self.sysroot_tarball)
             self.runtime_files.append(self.dockerfile)
+            self.runtime_files.append(self.debug_tarball)
+            self.runtime_files.append(self.runtime_sdk_tarball)
 
     def __str__(self) -> str:
         return self.name

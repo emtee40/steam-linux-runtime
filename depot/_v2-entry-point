@@ -292,11 +292,31 @@ unset STEAM_RUNTIME
 
 pressure_vessel="${PRESSURE_VESSEL_PREFIX:-"${here}/pressure-vessel"}"
 
-# Arguments for pressure-vessel-wrap, currently none
+# Arguments for pressure-vessel-wrap
 declare -a container_args=()
+
+handle_compat_flags () {
+    oldIFS="$IFS"
+    IFS=","
+    for flag in "${STEAM_COMPAT_FLAGS-}"; do
+        case "$flag" in
+            (search-cwd)
+                container_args+=("--search-cwd")
+                ;;
+            (*)
+                # Currently "search-cwd" is the only compat flag that we expect to have
+                ;;
+        esac
+    done
+
+    IFS="$oldIFS"
+}
 
 exec_container () {
     # Run as a single command
+
+    handle_compat_flags
+
     exec "$here/run-in-steamrt" \
         --arch=amd64,i386 \
         --deploy \

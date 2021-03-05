@@ -325,13 +325,13 @@ if [[ -v PRESSURE_VESSEL_SOCKET_DIR ]]; then
         log "PRESSURE_VESSEL_SOCKET_DIR is owned by someone else"
         exit 125
     fi
-    rendezvous="${PRESSURE_VESSEL_SOCKET_DIR}/SteamLinuxRuntime.${STEAM_COMPAT_SESSION_ID:?}"
+    rendezvous="${PRESSURE_VESSEL_SOCKET_DIR}/SLR.${STEAM_COMPAT_SESSION_ID:?}"
 else
     if ! [ -O "$XDG_RUNTIME_DIR" ]; then
         log "XDG_RUNTIME_DIR is owned by someone else"
         exit 125
     fi
-    rendezvous="${XDG_RUNTIME_DIR}/SteamLinuxRuntime.${STEAM_COMPAT_SESSION_ID:?}"
+    rendezvous="${XDG_RUNTIME_DIR}/SLR.${STEAM_COMPAT_SESSION_ID:?}"
 fi
 
 if mkdir -m700 "$rendezvous" 2>/dev/null; then

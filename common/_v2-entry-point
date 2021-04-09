@@ -218,11 +218,38 @@ verbose "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR-}"
 
 relaunch=
 
+silence_gameoverlayrenderer_warning () {
+    oldIFS="$IFS"
+    IFS=:
+    paths=
+    game_overlay_paths=
+
+    for path in ${LD_PRELOAD-}; do
+        if [[ "${path}" == */gameoverlayrenderer.so ]]; then
+            # Remove this entry from LD_PRELOAD because we want to add it back
+            # just before running the actual game, and possibly also adjusting
+            # its path, to prevent warnings about trying to preload a library
+            # that is of a wrong ABI.
+            # (note that we discard the extra leading ":" later)
+            game_overlay_paths="${game_overlay_paths}:${path}"
+        else
+            # keep it (note that we discard the extra leading ":" later)
+            paths="${paths}:${path}"
+        fi
+    done
+
+    IFS="$oldIFS"
+    export LD_PRELOAD="${paths#:}"
+    export ADDITIONAL_EXECUTABLE_LD_PRELOAD="${game_overlay_paths#:}"
+}
+
 if [ -z "${STEAM_COMPAT_SESSION_ID-}" ]; then
     info "Non-session mode, behaving like the main program"
     is_main=yes
+    silence_gameoverlayrenderer_warning
 elif [ -n "$is_main" ]; then
     info "Main program in session mode"
+    silence_gameoverlayrenderer_warning
     # Use the relaunch mode by default
     case "${PRESSURE_VESSEL_RELAUNCH_CONTAINER-1}" in
         (1)

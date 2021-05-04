@@ -102,7 +102,7 @@ class Runtime:
         version: str = 'latest',
     ) -> None:
         self.architecture = architecture
-        self.cache = cache
+        self.cache = os.path.abspath(cache)
         self.images_uri = images_uri
         self.include_sdk = include_sdk
         self.name = name

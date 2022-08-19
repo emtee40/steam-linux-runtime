@@ -7,6 +7,12 @@ me="$(readlink -f "$0")"
 here="${me%/*}"
 me="${me##*/}"
 
+# Enable RenderDoc layer if the DevKit Client is requesting it
+devkit_renderdoc_file="/tmp/devkit_client_wants_renderdoc"
+if [ -f "$devkit_renderdoc_file" ]; then
+    export ENABLE_VULKAN_RENDERDOC_CAPTURE=1
+fi
+
 # This is a prototype and will probably not survive in its current form.
 # Don't rely on it.
 
